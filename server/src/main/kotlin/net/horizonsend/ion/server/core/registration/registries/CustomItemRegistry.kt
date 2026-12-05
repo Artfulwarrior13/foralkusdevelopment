@@ -169,8 +169,6 @@ class CustomItemRegistry : Registry<CustomItem>(RegistryKeys.CUSTOM_ITEMS) {
 				balancingSupplier = ConfigurationFiles.pvpBalancing().energyWeapons::revolver
 			)
 		)
-
-
 		register(
 			CustomItemKeys.BLASTER_RIFLE, Blaster(
 				key = CustomItemKeys.BLASTER_RIFLE,
@@ -179,7 +177,14 @@ class CustomItemRegistry : Registry<CustomItem>(RegistryKeys.CUSTOM_ITEMS) {
 				balancingSupplier = ConfigurationFiles.pvpBalancing().energyWeapons::rifle
 			)
 		)
-
+		register(
+			CustomItemKeys.BLASTER_CARBINE, Blaster(
+				key = CustomItemKeys.BLASTER_CARBINE,
+				displayName = Component.text("Blaster Carbine", NamedTextColor.RED, TextDecoration.BOLD),
+				itemFactory = ItemFactory.Preset.builder().setMaterial(Material.IRON_HOE).setCustomModel("weapon/blaster/blaster_carbine").build(),
+				balancingSupplier = ConfigurationFiles.pvpBalancing().energyWeapons::carbine
+			)
+		)
 		register(
 			CustomItemKeys.SUBMACHINE_BLASTER, object : Blaster<PVPBalancingConfiguration.EnergyWeapons.Singleshot>(
 				key = CustomItemKeys.SUBMACHINE_BLASTER,

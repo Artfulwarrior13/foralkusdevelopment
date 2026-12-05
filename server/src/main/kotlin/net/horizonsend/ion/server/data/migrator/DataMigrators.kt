@@ -53,6 +53,10 @@ object DataMigrators : IonServerComponent() {
 				converter = { MigratorResult.Replacement(CustomItemKeys.BLASTER_RIFLE.getValue().constructItemStack()) }
 			))
 			.addMigrator(LegacyCustomItemMigrator(
+				predicate = { it.type == Material.BOW && it.itemMeta.hasCustomModelData() && it.itemMeta.customModelData == 2 && it.customItem == null },
+				converter = { MigratorResult.Replacement(CustomItemKeys.BLASTER_CARBINE.getValue().constructItemStack()) }
+			))
+			.addMigrator(LegacyCustomItemMigrator(
 				predicate = { it.type == Material.BOW && it.itemMeta.hasCustomModelData() && it.itemMeta.customModelData == 3 && it.customItem == null },
 				converter = { MigratorResult.Replacement(CustomItemKeys.BLASTER_SNIPER.getValue().constructItemStack()) }
 			))
@@ -449,6 +453,15 @@ object DataMigrators : IonServerComponent() {
 				.setModel("weapon/blaster/rifle")
 				.pullLore(CustomItemKeys.BLASTER_RIFLE)
 				.changeIdentifier("RIFLE", "BLASTER_RIFLE")
+				.setDataComponent(DataComponentTypes.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.itemAttributes().build())
+				.build()
+			)
+			.addMigrator(AspectMigrator
+				.builder(CustomItemKeys.BLASTER_CARBINE)
+				.addAdditionalIdentifier("CARBINE")
+				.setModel("weapon/blaster/blaster_carbine")
+				.pullLore(CustomItemKeys.BLASTER_CARBINE)
+				.changeIdentifier("CARBINE", "BLASTER_CARBINE")
 				.setDataComponent(DataComponentTypes.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.itemAttributes().build())
 				.build()
 			)
